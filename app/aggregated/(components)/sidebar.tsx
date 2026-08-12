@@ -1,4 +1,5 @@
 "use client";
+import { withBase } from "#awep/app/(lib)/base-path";
 import {
   Accordion,
   ActionIcon,
@@ -318,7 +319,7 @@ export const SideBar = (props: {
                 ))}
 
                 <NavLink
-                  href="/#1417a7280fe58075ac27e84a8878e9b0"
+                  href={withBase("/#1417a7280fe58075ac27e84a8878e9b0")}
                   label="More awesome lists"
                   leftSection={<IconExternalLink size="1rem" stroke={1.5} />}
                 />
@@ -367,7 +368,7 @@ export const SideBar = (props: {
 export const MoreNavLink = (props: { more: MoreItem }) => (
   <NavLink
     key={props.more.name}
-    href={`/aggregated/${props.more.name.toLowerCase()}`}
+    href={withBase(`/aggregated/${props.more.name.toLowerCase()}`)}
     label={props.more.name}
     leftSection={props.more.icon}
   />

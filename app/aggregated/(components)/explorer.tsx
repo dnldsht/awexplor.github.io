@@ -1,4 +1,5 @@
 "use client";
+import { withBase } from "#awep/app/(lib)/base-path";
 import { type GitHubRepo } from "@/lib/db/schema";
 import {
   ActionIcon,
@@ -123,7 +124,7 @@ export const Explorer = (
           <Burger opened={opened} onClick={toggle} hiddenFrom="md" size="sm" />
           <a
             className="font-mono text-md group hover:bg-slate-100 hover:dark:bg-slate-700 p-2 rounded-lg transition max-sm:hidden"
-            href="/"
+            href={withBase("/")}
           >
             <span className="group-hover:opacity-0 opacity-100 mr-1 transition-opacity ">
               😎

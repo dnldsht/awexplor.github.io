@@ -5,6 +5,10 @@ name: Refresh data
 # activity" of every repository silently ages.
 
 on:
+  # preview only: workflow_dispatch is only offered for workflows that live on
+  # the default branch, a push trigger has no such constraint
+  push:
+    branches: [preview]
   schedule:
     # daily, off the hour to avoid the peak of scheduled workflows
     - cron: "37 3 * * *"
@@ -94,6 +98,9 @@ jobs:
           gh release upload "$DB_RELEASE_TAG" sqlite.db.gz --clobber
 
       - name: Build
+        # preview only: this fork is served as a project page, under a subfolder
+        env:
+          BASE_PATH: /awexplor.github.io
         run: pnpm build
 
       - name: Deploy

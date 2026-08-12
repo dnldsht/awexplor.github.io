@@ -1,4 +1,5 @@
 "use client";
+import { withBase } from "#awep/app/(lib)/base-path";
 import {
   ActionIcon,
   Menu,
@@ -102,7 +103,7 @@ const AwesomeSwitcher = (props: {
         <Menu.Item
           leftSection={<IconExternalLink size="1rem" stroke={1.5} />}
           component="a"
-          href="/#1417a7280fe58075ac27e84a8878e9b0"
+          href={withBase("/#1417a7280fe58075ac27e84a8878e9b0")}
         >
           Show all
         </Menu.Item>
@@ -113,7 +114,7 @@ const AwesomeSwitcher = (props: {
               leftSection={x.icon}
               key={x.name}
               component="a"
-              href={`/aggregated/${x.name.toLowerCase()}`}
+              href={withBase(`/aggregated/${x.name.toLowerCase()}`)}
             >
               {x.name}
             </Menu.Item>

@@ -16,6 +16,7 @@ import {
   SidebarDynamic,
 } from "../(components)/explorer";
 import { Metadata, ResolvingMetadata } from "next";
+import { withBase } from "#awep/app/(lib)/base-path";
 import { fetchMeta, generateMeta } from "#awep/app/(lib)/meta";
 export async function generateStaticParams() {
   const config = await loadConfig();
@@ -76,7 +77,8 @@ async function renderToPublic(slug: string) {
     console.error(`Failed to save ${slug}.json:`, error);
   }
   return {
-    url: `/aggregated/${slug}.json`,
+    // fetched at runtime by SWR, so basePath does not apply to it
+    url: withBase(`/aggregated/${slug}.json`),
     sources,
     more,
     icon: currentRepo!.icon,
